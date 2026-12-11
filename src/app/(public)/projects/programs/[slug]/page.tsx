@@ -1,0 +1,3 @@
+import '@/styles/projects.css';import Link from 'next/link';import Image from 'next/image';import {notFound} from 'next/navigation';import {getProjectsData,safeProjectImage} from '@/lib/projects';
+export const revalidate=60;
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const data=await getProjectsData();const p=data.programs.find(x=>x.slug===slug);if(!p)notFound();const image=safeProjectImage(p.image_path);return <main className="p8-detail"><Link href="/projects#community-programs">← Back to Community Programs</Link><h1>{p.title}</h1>{image&&<Image src={image} alt="" width={1200} height={675}/>}<p>{p.description||p.summary}</p></main>}

@@ -1,0 +1,3 @@
+import '@/styles/about.css';import Link from 'next/link';import {getAboutData} from '@/lib/about';
+export const revalidate=60;
+export default async function Page(){const data=await getAboutData();return <main className="p5-about p5-container"><p><Link href="/about">← Back to About</Link></p><h1>Barangay and SK Officials</h1><p>Only verified, published official information is displayed.</p>{data.officials.length?<div className="p5-cards">{data.officials.map(o=><article key={o.id}><h2>{o.full_name}</h2><p>{o.position}</p><small>{o.group_name==='sk'?'Sangguniang Kabataan':'Barangay'}</small></article>)}</div>:<p className="p5-empty">No verified official profiles have been published.</p>}</main>}

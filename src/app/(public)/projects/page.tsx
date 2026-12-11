@@ -1,3 +1,3 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Projects & Programs" };
-export default function Page(){return <section className="section shell"><div className="eyebrow">Barangay Igdanlog</div><h1 className="text-4xl font-bold mt-3">Projects & Programs</h1><div className="notice mt-8"><strong>Phase 1 foundation</strong><p>This route is available. Its approved reference design and live Supabase content will be implemented in the scheduled development phase.</p></div></section>}
+import '@/styles/projects.css';import {PageBanner} from '@/components/public/page-banner';import {ProjectsContent} from '@/components/public/projects-content';import {getProjectsData} from '@/lib/projects';
+export const revalidate=60;
+export default async function Page(){return <div className="p8-page"><PageBanner title="Projects & Programs" subtitle="Building a Better Igdanlog, Together." description="Explore our ongoing projects and community programs designed for a safer, healthier, and more progressive barangay."/><ProjectsContent data={await getProjectsData()}/></div>}
