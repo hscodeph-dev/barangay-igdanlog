@@ -1,0 +1,10 @@
+begin;
+create table public.event_categories(id uuid primary key default gen_random_uuid(),name text not null unique,slug text not null unique check(slug ~ '^[a-z0-9-]+$'),display_order int not null default 0);
+create table public.events(id uuid primary key default gen_random_uuid(),slug text not null unique check(slug ~ '^[a-z0-9-]+$'),title text not null,summary text not null default '',description text not null default '',category_id uuid references public.event_categories(id) on delete set null,image_path text,starts_at timestamptz not null,ends_at timestamptz,location text,kind text not null default 'event' check(kind in ('event','tournament')),sport text,age_eligibility text,registration_info text,status_label text,display_order int not null default 0,publication_status text not null default 'draft' check(publication_status in ('draft','pending_review','approved','published','rejected','archived')),created_at timestamptz not null default now(),check(ends_at is null or ends_at>=starts_at));
+create index events_public_idx on public.events(starts_at,kind) where publication_status='published';
+alter table public.event_categories enable row level security;alter table public.events enable row level security;
+revoke all on public.event_categories,public.events from anon,authenticated;
+grant select on public.event_categories,public.events to anon,authenticated;
+create policy event_categories_public on public.event_categories for select to anon,authenticated using(true);
+create policy events_public on public.events for select to anon,authenticated using(publication_status='published');
+commit;

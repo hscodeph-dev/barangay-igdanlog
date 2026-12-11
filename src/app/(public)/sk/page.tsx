@@ -1,3 +1,3 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "SK Corner" };
-export default function Page(){return <section className="section shell"><div className="eyebrow">Barangay Igdanlog</div><h1 className="text-4xl font-bold mt-3">SK Corner</h1><div className="notice mt-8"><strong>Phase 1 foundation</strong><p>This route is available. Its approved reference design and live Supabase content will be implemented in the scheduled development phase.</p></div></section>}
+import '@/styles/sk.css';import {PageBanner} from '@/components/public/page-banner';import {getSKData} from '@/lib/sk';import {SKContent} from '@/components/public/sk-content';
+export const revalidate=60;
+export default async function Page(){return <div className="sk9-page"><PageBanner title="SK Corner" subtitle="Youth Today. A Brighter Tomorrow." description="Discover Sangguniang Kabataan activities, youth programs, projects, announcements and community events."/><SKContent data={await getSKData()}/></div>}
