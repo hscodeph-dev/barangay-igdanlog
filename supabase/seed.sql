@@ -1,0 +1,1 @@
+-- Phase 1: intentionally empty. Never seed fabricated official barangay data.

@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function SiteFooter(){ return <footer className="footer"><div className="shell"><strong>BARANGAY IGDANLOG</strong><p>Official contact, emergency numbers and address will be published after verification.</p><p><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms of Use</Link> · <Link href="/accessibility">Accessibility</Link></p><small>© {new Date().getFullYear()} Barangay Igdanlog. All rights reserved.</small></div></footer> }
