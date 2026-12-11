@@ -1,2 +1,1 @@
-import Link from "next/link";
-export default function LoginUnavailable(){return <main className="section shell"><h1 className="text-3xl font-bold">Barangay Igdanlog Administration</h1><div className="notice mt-8"><strong>Admin access is not enabled</strong><p>Authentication, account approvals and role-protected dashboards will be implemented after the Phase 2 security foundation. This page does not accept credentials.</p></div><Link className="button inline-block mt-6" href="/">Return to website</Link></main>}
+import {AuthForm} from "@/components/auth-form";export default function Page(){return <AuthForm mode="login"/>;}

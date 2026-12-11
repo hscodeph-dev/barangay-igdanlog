@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export function PageBanner({title,subtitle,description}:{title:string;subtitle:string;description?:string}){return <section className="ig-banner"><div className="ig-container"><nav aria-label="Breadcrumb" className="ig-breadcrumb"><Link href="/">Home</Link><span>›</span><span>{title}</span></nav><h1>{title}</h1><h2>{subtitle}</h2>{description&&<p>{description}</p>}</div></section>}

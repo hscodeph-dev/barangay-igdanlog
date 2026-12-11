@@ -1,0 +1,1 @@
+import {signOut} from "../actions";export default function Page(){return <main style={{maxWidth:600,margin:"60px auto"}}><h1>Account pending</h1><p>Verify your email and wait for administrator approval. Suspended and rejected accounts cannot access dashboards.</p><form action={signOut}><button>Sign out</button></form></main>;}

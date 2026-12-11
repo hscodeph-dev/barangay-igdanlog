@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export function PublicSearch(){const [open,setOpen]=useState(false);const [value,setValue]=useState('');return <div className="ig-search"><button type="button" aria-label="Search" aria-expanded={open} onClick={()=>setOpen(!open)} className="ig-search-button">⌕</button>{open&&<form role="search" className="ig-search-panel" onSubmit={e=>e.preventDefault()}><label htmlFor="ig-search-input">Search Barangay Igdanlog</label><input id="ig-search-input" value={value} maxLength={100} onChange={e=>setValue(e.target.value)} placeholder="Search public content"/><p role="status">Search will be enabled when published Supabase content is available.</p></form>}</div>}
