@@ -6,9 +6,8 @@ export async function requireApprovedUser(allowed:string[]){
  const {data:{user},error}=await client.auth.getUser();
  if(error||!user)redirect('/admin/login');
  if(!user.email_confirmed_at)redirect('/admin/pending');
- const {data:profile}=await client.from('profiles').select('account_status').eq('id',user.id).maybeSingle();
+ const [{data:profile},{data:rows}]=await Promise.all([client.from('profiles').select('account_status').eq('id',user.id).maybeSingle(),client.from('user_roles').select('roles(name)').eq('user_id',user.id)]);
  if(profile?.account_status!=='active')redirect('/admin/pending');
- const {data:rows}=await client.from('user_roles').select('roles(name)').eq('user_id',user.id);
  const roles=(rows||[]).flatMap(row=>{const role=row.roles as unknown as {name:string}|null;return role?[role.name]:[];});
  if(!allowed.some(role=>roles.includes(role)))redirect('/admin/pending');
  if(roles.includes('super_admin')){const {data}=await client.auth.mfa.getAuthenticatorAssuranceLevel();if(data?.currentLevel!=='aal2')redirect('/admin/mfa');}

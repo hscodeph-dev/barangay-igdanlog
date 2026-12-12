@@ -1,0 +1,247 @@
+.mfa-page {
+  --mfa-green: #006342;
+  --mfa-green-dark: #004a38;
+  --mfa-navy: #101d49;
+  --mfa-muted: #52617d;
+  --mfa-line: #d3dedb;
+  --mfa-gold: #d7b651;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: linear-gradient(120deg, #eaf6f1 0%, #eff8fa 55%, #dcece3 100%);
+  color: var(--mfa-navy);
+}
+
+.mfa-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  width: 100%;
+  max-width: 880px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16, 29, 73, 0.06), 0 18px 48px rgba(16, 29, 73, 0.12);
+}
+
+/* Brand side */
+.mfa-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 40px 32px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--mfa-green) 0%, var(--mfa-green-dark) 100%);
+}
+.mfa-seal {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--mfa-gold);
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+}
+.mfa-brand h2 {
+  margin: 20px 0 4px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.mfa-brand p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cfe5dc;
+}
+.mfa-brand .mfa-note {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+
+/* Form side */
+.mfa-panel {
+  padding: 44px 44px 36px;
+}
+.mfa-panel h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.mfa-lead {
+  margin: 0 0 24px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mfa-muted);
+}
+.mfa-status {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--mfa-muted);
+}
+
+.mfa-qr {
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--mfa-line);
+  border-radius: 10px;
+  background: #fff;
+}
+.mfa-qr img {
+  display: block;
+  width: 176px;
+  height: 176px;
+}
+
+.mfa-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Six-cell code entry: a real input sits invisibly on top of the cells,
+   so typing, pasting and autofill all keep working. */
+.mfa-cells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.mfa-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  font-size: 16px;
+  cursor: text;
+}
+.mfa-cell {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border: 1.5px solid var(--mfa-line);
+  border-radius: 8px;
+  background: #fbfdfc;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.mfa-cell.filled {
+  border-color: #9fb6b0;
+  background: #fff;
+}
+.mfa-cells:focus-within .mfa-cell.active {
+  border-color: var(--mfa-green);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(0, 99, 66, 0.16);
+}
+
+.mfa-error {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f1c3c3;
+  border-radius: 8px;
+  background: #fdeeee;
+  color: #8f1d1d;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mfa-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mfa-green);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.mfa-submit:hover:not(:disabled) {
+  background: var(--mfa-green-dark);
+}
+.mfa-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.mfa-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mfa-spin 0.8s linear infinite;
+}
+@keyframes mfa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mfa-spinner {
+    animation-duration: 3s;
+  }
+  .mfa-cell,
+  .mfa-submit {
+    transition: none;
+  }
+}
+
+.mfa-back {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--mfa-muted);
+}
+.mfa-back:hover {
+  color: var(--mfa-green);
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .mfa-shell {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+  .mfa-brand {
+    gap: 0;
+    padding: 24px 22px;
+  }
+  .mfa-brand .mfa-note {
+    display: none;
+  }
+  .mfa-panel {
+    padding: 28px 22px 26px;
+  }
+  .mfa-cells {
+    gap: 6px;
+  }
+  .mfa-cell {
+    height: 52px;
+  }
+}

@@ -1,2 +1,2 @@
-import {requireApprovedUser} from '@/lib/auth/guard';import {signOut} from '../actions';
-export default async function Page(){const {user}=await requireApprovedUser(['barangay_admin']);return <main style={{maxWidth:850,margin:'60px auto'}}><h1>Barangay Admin</h1><p>Phase 2 protected route. Dashboard UI comes in Phase 15.</p><p>{user.email}</p><form action={signOut}><button>Sign out</button></form></main>;}
+import '@/styles/dashboards.css';import {requireApprovedUser} from '@/lib/auth/guard';import {getDashboardData} from '@/lib/dashboard-data';import {DashboardShell} from '@/components/dashboards/dashboard-shell';
+export default async function Page(){const {user}=await requireApprovedUser(['barangay_admin']);const data=await getDashboardData(user.id,'barangay_admin');return <DashboardShell role="barangay_admin" email={user.email||'Authorized user'} data={data}/>}

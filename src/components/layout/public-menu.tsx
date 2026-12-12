@@ -8,31 +8,20 @@ import { publicNavigation } from "@/constants/public-navigation";
 export function PublicMenu() {
   const path = usePathname();
 
-  // Store the path each menu state belongs to. Navigating to another
-  // page makes these stale, which closes everything without an effect.
+  // Store the path the mobile menu was opened on. Navigating to another
+  // page makes it stale, which closes the menu without an effect.
   const [mobileAt, setMobileAt] = useState<string | null>(null);
-  const [submenuState, setSubmenuState] = useState<{
-    path: string;
-    label: string;
-  } | null>(null);
-
   const mobile = mobileAt === path;
-  const submenu =
-    submenuState && submenuState.path === path ? submenuState.label : "";
 
   function closeAll() {
     setMobileAt(null);
-    setSubmenuState(null);
   }
 
   // Escape closes the menu. setState runs inside an event callback,
   // which is what effects are meant for.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileAt(null);
-        setSubmenuState(null);
-      }
+      if (e.key === "Escape") setMobileAt(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -66,34 +55,7 @@ export function PublicMenu() {
               >
                 {item.label}
               </Link>
-
-              {"children" in item && (
-                <button
-                  type="button"
-                  aria-expanded={submenu === item.label}
-                  aria-label={`Toggle ${item.label} submenu`}
-                  onClick={() =>
-                    setSubmenuState(
-                      submenu === item.label
-                        ? null
-                        : { path, label: item.label },
-                    )
-                  }
-                >
-                  ⌄
-                </button>
-              )}
             </div>
-
-            {"children" in item && submenu === item.label && (
-              <div className="ig-submenu">
-                {item.children.map((child) => (
-                  <Link key={child.href} href={child.href} onClick={closeAll}>
-                    {child.label}
-                  </Link>
-                ))}
-              </div>
-            )}
           </div>
         ))}
       </nav>
