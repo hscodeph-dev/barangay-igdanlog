@@ -1,3 +1,6 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Contact Us" };
-export default function Page(){return <section className="section shell"><div className="eyebrow">Barangay Igdanlog</div><h1 className="text-4xl font-bold mt-3">Contact Us</h1><div className="notice mt-8"><strong>Phase 1 foundation</strong><p>This route is available. Its approved reference design and live Supabase content will be implemented in the scheduled development phase.</p></div></section>}
+import '@/styles/contact.css';
+import {PageBanner} from '@/components/public/page-banner';
+import {ContactContent} from '@/components/public/contact-content';
+import {getContactData} from '@/lib/contact';
+export const revalidate=60;
+export default async function Page(){return <div className="c13-page"><PageBanner title="Contact Us" subtitle="We're Here to Serve You" description="Get in touch with us for inquiries, feedback, or assistance. Your concerns are important to us."/><ContactContent data={await getContactData()}/></div>}

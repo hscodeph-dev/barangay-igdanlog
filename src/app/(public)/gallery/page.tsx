@@ -1,3 +1,6 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Barangay Gallery" };
-export default function Page(){return <section className="section shell"><div className="eyebrow">Barangay Igdanlog</div><h1 className="text-4xl font-bold mt-3">Barangay Gallery</h1><div className="notice mt-8"><strong>Phase 1 foundation</strong><p>This route is available. Its approved reference design and live Supabase content will be implemented in the scheduled development phase.</p></div></section>}
+import '@/styles/gallery.css';
+import {PageBanner} from '@/components/public/page-banner';
+import {GalleryContent} from '@/components/public/gallery-content';
+import {getGalleryData} from '@/lib/gallery';
+export const revalidate=60;
+export default async function Page(){return <div className="g12-page"><PageBanner title="Barangay Gallery" subtitle="Moments that Build a Stronger Community" description="A collection of photos and videos showcasing our activities, projects, programs, and the vibrant life of Barangay Igdanlog."/><GalleryContent data={await getGalleryData()}/></div>}

@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function Page(){return <main style={{maxWidth:500,margin:'80px auto',padding:24}}><h1>Authentication Error</h1><p>The verification or reset link may be invalid or expired. Please request a new link.</p><Link href="/admin/login">Return to Sign In</Link></main>}

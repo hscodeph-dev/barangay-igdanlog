@@ -1,0 +1,9 @@
+import {createClient} from '@supabase/supabase-js';
+export type ContactInfo={phone:string|null;email:string|null;address:string|null;office_hours:string|null;map_url:string|null;hall_image_path:string|null};
+export type Emergency={id:string;name:string;phone:string;description:string;icon_key:string};
+export type FAQ={id:string;question:string;answer:string};
+export type ContactData={available:boolean;info:ContactInfo|null;emergency:Emergency[];faqs:FAQ[]};
+const empty:ContactData={available:false,info:null,emergency:[],faqs:[]};
+export async function getContactData():Promise<ContactData>{const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!url||!key)return empty;try{const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const [info,emergency,faqs]=await Promise.all([db.from('contact_information').select('phone,email,address,office_hours,map_url,hall_image_path').eq('publication_status','published').maybeSingle(),db.from('emergency_contacts').select('id,name,phone,description,icon_key').eq('publication_status','published').order('display_order'),db.from('faqs').select('id,question,answer').eq('publication_status','published').order('display_order')]);if([info,emergency,faqs].some(r=>r.error))return empty;return {available:true,info:info.data||null,emergency:emergency.data||[],faqs:faqs.data||[]}}catch{return empty}}
+export function safeHallImage(path:string|null){return path&&/^\/images\/[a-z0-9_./-]+\.(png|jpg|jpeg|webp)$/i.test(path)&&!path.includes('..')?path:null}
+export function safeMap(url:string|null){if(!url)return null;try{const u=new URL(url);return u.protocol==='https:'&&['www.google.com','google.com'].includes(u.hostname)&&u.pathname.startsWith('/maps/')?u.href:null}catch{return null}}
