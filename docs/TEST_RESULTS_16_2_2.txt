@@ -1,0 +1,189 @@
+Phase 16.2.2 database tests - actual results
+Run: 12 Dec 2026, PostgreSQL 16.16 (local), Supabase auth/storage replaced by test stand-ins.
+Setup: all earlier migrations + legacy rows + this migration applied TWICE, then the suite.
+
+183 passed, 0 failed, 183 total
+
+PASS | A1 authenticated cannot insert into announcements directly
+PASS | A2 authenticated cannot update announcements directly
+PASS | A3 authenticated cannot delete announcements directly
+PASS | A4 authenticated cannot write cms_versions directly
+PASS | A5 authenticated cannot write content_approvals directly
+PASS | A6 authenticated cannot write notifications directly
+PASS | A7 authenticated cannot write profiles directly
+PASS | A8 anonymous cannot call cms_save
+PASS | A9 anonymous cannot call cms_transition
+PASS | A10 anonymous cannot read content_approvals
+PASS | A11 anonymous cannot read contact inquiries
+PASS | B1 Super Admin (aal2) creates a draft with blank excerpt and null body (D2 fix)
+PASS | B1b created_by is the creator
+PASS | B1c status starts as draft
+PASS | B1d slug is generated
+PASS | B1e blank excerpt uses the default empty string
+PASS | B1f a version snapshot exists
+PASS | B1g activity log row with details was written (D1 fix)
+PASS | B2 Super Admin without MFA (aal1) is refused
+PASS | B3 pending account is refused
+PASS | B3b suspended Barangay Admin is refused
+PASS | B4 Barangay Official can draft an announcement
+PASS | B4b Barangay Official can draft a gallery photo
+PASS | B4c Barangay Official cannot draft services
+PASS | B4d Barangay Official cannot draft officials
+PASS | B4e Barangay Official cannot touch SK content
+PASS | B4f Barangay Official cannot write FAQs (website scope)
+PASS | B5 Content Editor can draft in an assigned module (Announcements)
+PASS | B5b Content Editor can draft in an assigned module (Events)
+PASS | B5c Content Editor cannot draft News (not assigned)
+PASS | B5d Content Editor cannot draft Projects (no module)
+PASS | B5e Content Editor cannot approve
+PASS | B6 SK Official can draft SK content
+PASS | B6b SK Official cannot draft barangay announcements
+PASS | B6c SK Admin can draft SK content
+PASS | B6d SK Admin cannot draft barangay announcements
+PASS | B6e SK Admin cannot write FAQs
+PASS | B6f Barangay Admin cannot draft SK content
+PASS | B7 unknown table is refused
+PASS | B7b table name injection is refused
+PASS | B7c caller cannot set created_by
+PASS | B7d caller cannot set publication_status
+PASS | B7e caller cannot set reviewed_by
+PASS | B7f caller cannot choose the slug
+PASS | B7g unknown field is refused
+PASS | B7h non-object data is refused
+PASS | B7i oversized field is refused
+PASS | B8 path traversal is refused
+PASS | B8b external URL as image path is refused
+PASS | B8c javascript: path is refused
+PASS | B8d /images path is accepted
+PASS | B8e /media path is accepted
+PASS | B9 invalid event dates are refused
+PASS | B9b invalid timestamp is refused
+PASS | B9c project progress above 100 is refused
+PASS | B9d project with valid progress is accepted
+PASS | B10 YouTube video is accepted
+PASS | B10b Facebook video is accepted
+PASS | B10c other video host is refused
+PASS | B10d non-https video is refused
+PASS | B10e arbitrary iframe HTML is refused
+PASS | B10f bad gallery photo path is refused
+PASS | C1 creator can edit own draft
+PASS | C2 approver can edit another user's draft
+PASS | C3 drafter cannot edit someone else's draft
+PASS | C4 drafter sees own draft but not others' drafts
+PASS | C5 approver sees all drafts in scope
+PASS | C6 anonymous sees no drafts
+PASS | C7 SK Admin cannot see barangay drafts
+PASS | C8 Content Editor without News assignment sees no news drafts
+PASS | D1 an official cannot publish a draft
+PASS | D1b even an approver cannot publish a plain draft
+PASS | D2 creator submits for review
+PASS | D2b status is pending_review
+PASS | D2c reviewers were notified
+PASS | D2d the submitter was not notified
+PASS | D3 submitter cannot approve
+PASS | D3b submitter cannot publish
+PASS | D3c submitter cannot edit while pending
+PASS | D4 rejection needs a reason
+PASS | D4b reviewer rejects with a reason
+PASS | D4c rejection reason stored
+PASS | D4d creator notified with the reason
+PASS | D5 creator edits a rejected item (becomes draft)
+PASS | D5b status returned to draft
+PASS | D5c resubmit
+PASS | D6 reviewer approves
+PASS | D6b reviewer recorded
+PASS | D6c approval date recorded
+PASS | D7 reviewer publishes
+PASS | D7b publish_at was set so the public can see it (D3 fix)
+PASS | D7c published item is visible to anonymous visitors
+PASS | D8 published item cannot be edited directly
+PASS | D8b published item cannot be deleted
+PASS | D9 reviewer returns published item to draft
+PASS | D9b reverted item disappears from the public site
+PASS | D10 archive
+PASS | D10b archived item is not public
+PASS | D11 archived item can be deleted by an approver
+PASS | D11b history records survive deletion
+PASS | E1 Super Admin submits own item
+PASS | E2 Super Admin cannot approve own item
+PASS | E2b Super Admin cannot publish own item
+PASS | E3 a different reviewer approves the Super Admin's item
+PASS | E3b and publishes it
+PASS | E3c it is visible publicly
+PASS | E4 database rejects publishing an event whose reviewer is its creator
+PASS | F1 editor submits own event
+PASS | F2 editor cannot publish own event
+PASS | F3 Barangay Admin publishes the event
+PASS | F4 event is public
+PASS | F4b the editor's other unpublished draft is not public
+PASS | G1 Super Admin publishes an FAQ
+PASS | G1b FAQ is public
+PASS | G2 FAQ can be archived
+PASS | G2b archived FAQ is hidden
+PASS | G3 Barangay Admin cannot publish website content
+PASS | G4 contact information (single record) can be saved
+PASS | G4b and saved again without creating a second row
+PASS | G4c still exactly one contact record
+PASS | G4d the update was applied
+PASS | G4e contact information is published
+PASS | G5 emergency contact needs a name and phone
+PASS | G5b emergency contact saved
+PASS | G6 homepage section with an invalid key is refused
+PASS | G6b homepage hero is saved
+PASS | H1 official cannot create categories
+PASS | H1b Barangay Admin creates a category
+PASS | H1c category can be deleted
+PASS | H2 SK Official submits
+PASS | H3 Barangay Admin cannot approve SK content
+PASS | H4 SK Admin publishes
+PASS | H4b SK content is public
+PASS | H4c SK notification reached the SK Admin
+PASS | I1 SK Admin creates an SK official
+PASS | I2 SK Admin cannot create a barangay official
+PASS | I3 group cannot be changed after creation
+PASS | I4 Barangay Admin creates a barangay official
+PASS | I5 Barangay Admin cannot publish an SK official
+PASS | J1 anonymous visitor can still submit an inquiry
+PASS | J2 Barangay Official cannot read inquiries
+PASS | J2b Barangay Official cannot change status
+PASS | J3 Barangay Admin can read inquiries
+PASS | J3b mark in progress
+PASS | J3c invalid status refused
+PASS | J3d only archived inquiries can be deleted
+PASS | J3e archive
+PASS | J3f delete archived
+PASS | J4 Super Admin sees the audit entries
+PASS | K1 user sees only their own notifications
+PASS | K1b user has notifications
+PASS | K1c mark all read
+PASS | K1d all read
+PASS | K2 drafter sees history only for their own changes
+PASS | K3 anonymous cannot read history
+PASS | L1 staff may upload a generated image name
+PASS | L2 original filenames are refused
+PASS | L2b path tricks are refused
+PASS | L2c executable extensions are refused
+PASS | L2d svg is refused
+PASS | L2e pdf is refused in the image bucket
+PASS | L2f image is refused in the document bucket
+PASS | L2g pdf accepted in the document bucket
+PASS | L2h unknown bucket refused
+PASS | L3 staff can insert a valid object row
+PASS | L3b staff cannot insert a badly named object
+PASS | L4 pending account cannot upload
+PASS | L5 anonymous cannot upload
+PASS | L6 buckets are configured
+PASS | L6b image bucket allows only jpeg/png/webp
+PASS | L6c private bucket is not public
+PASS | M1 legacy /images path still accepted for gallery
+PASS | M2 gallery photo path must still be an image
+PASS | M3 service form must be a PDF
+PASS | M3b service form PDF accepted
+PASS | N1 legacy published rows are still public
+PASS | N1b legacy draft is not public
+PASS | N2 approver can return a legacy published row to draft
+PASS | N3 legacy row can be edited and submitted
+PASS | N3b submitted
+PASS | N4 a different approver can publish the legacy row (it has no creator)
+PASS | N5 legacy published service can be archived
+PASS | N6 legacy slugs are unchanged
