@@ -27,6 +27,8 @@ export async function SectionPage({role,params,searchParams}:{role:DashboardRole
   const {user}=await requireApprovedUser([role]);
   const data=await getDashboardData(user.id,role);
   const entry=dashboardConfig(role,data.assigned).nav.find(n=>n.slug===section);
+  // The Home Page menu item opens the dedicated hero editor. The access check above has already run.
+  if(entry?.label==='Home Page')redirect('/admin/cms/homepage');
   if(!entry){
     // Old addresses for removed menu items keep working: they open the new home of the same screen.
     const qs=new URLSearchParams(Object.entries(sp).filter(([,v])=>typeof v==='string') as [string,string][]).toString();

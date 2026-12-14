@@ -35,7 +35,10 @@ describe('simpleRowActions (website management flow)', () => {
 
 describe('keyed module configuration', () => {
   it('homepage and Barangay Information are keyed, with fixed section lists', () => {
-    expect(cmsKeyedModules.homepage_sections.keyed?.sections).toHaveLength(13);
+    // The hero banner is edited on /admin/cms/homepage, so the generic keyed list has the other 12 sections.
+    const keys = cmsKeyedModules.homepage_sections.keyed?.sections.map((s) => s.key) ?? [];
+    expect(keys).toHaveLength(12);
+    expect(keys).not.toContain('hero');
     expect(cmsKeyedModules.barangay_information.keyed?.sections.map((s) => s.key)).toEqual(['overview', 'history', 'mission', 'vision', 'values', 'location']);
   });
   it('the homepage uses the simple flow and the Barangay information uses review', () => {

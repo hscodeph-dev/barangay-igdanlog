@@ -1,6 +1,6 @@
 import '@/styles/cms.css';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getModule } from '@/lib/cms/modules';
 import { cmsAccess } from '@/lib/cms/permissions';
 import { adminDb } from '@/lib/cms/admin-client';
@@ -8,6 +8,8 @@ import { CmsEditor } from '@/components/admin/cms-editor';
 
 export default async function Page({ params }: { params: Promise<{ module: string }> }) {
   const { module: key } = await params;
+  // The Home Page menu item now opens the dedicated hero editor.
+  if (key === 'homepage_sections') redirect('/admin/cms/homepage');
   const cmsModule = getModule(key);
   if (!cmsModule) notFound();
 

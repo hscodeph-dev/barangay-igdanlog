@@ -185,7 +185,6 @@ export const cmsModules: Record<string, CmsModuleDef> = {
 };
 
 const homepageSections: KeyedSection[] = [
-  { key: 'hero', label: 'Hero banner', hint: 'Main heading, description and banner photo at the top of the homepage.' },
   { key: 'welcome', label: 'Welcome message', hint: 'Short welcome text under the hero.' },
   { key: 'introduction', label: 'Barangay introduction', hint: 'Introductory paragraph for the homepage.' },
   { key: 'quick_access', label: 'Quick access links', hint: 'Links to the main sections.' },

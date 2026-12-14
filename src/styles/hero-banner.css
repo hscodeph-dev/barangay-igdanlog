@@ -1,0 +1,2 @@
+/* Hero subtitle, used by the public homepage and the CMS preview. */
+.p4-hero-sub{font-size:15px;font-weight:800;color:var(--p4-green,#005c40);margin:0 0 10px;max-width:520px;overflow-wrap:anywhere}
