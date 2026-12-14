@@ -1,69 +1,64 @@
-/* Public website header (two bars). Colours: dark green top bar, white navigation bar, navy text. */
-.phdr{font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;overflow:hidden}
+/* Public website header (two bars), fixed to the top of the screen while scrolling.
+   Both bars use the same centred column as the page content and footer (max 1240px).
+   Colours: dark green top bar, white navigation bar, navy text. */
+.phdr{position:sticky;top:0;z-index:100;width:100%;max-width:100%;overflow-x:clip;font-family:Arial,Helvetica,sans-serif;box-shadow:0 2px 8px rgba(16,33,73,.08)}
 .phdr *{box-sizing:border-box}
 
-/* Top bar: 79px, dark green */
-.phdr-top{height:79px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,3vw,40px);color:#fff}
-.phdr-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;min-width:0}
+/* Shared centred column, same as the page content and footer */
+.phdr-wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 27px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+/* Top bar: dark green, grows with its content */
+.phdr-top{padding:10px 0;color:#fff}
+.phdr-top .phdr-wrap{min-height:59px;flex-wrap:wrap;gap:10px 24px}
+.phdr-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;min-width:0;flex:1 1 260px}
 .phdr-seal{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:#fff;border:3px solid #d4af37;box-shadow:0 0 0 2px rgba(212,175,55,.25);display:grid;place-items:center;color:#00583f;font-weight:800;font-size:17px;overflow:hidden}
 .phdr-seal img{width:100%;height:100%;object-fit:contain}
 .phdr-name{display:grid;min-width:0}
-.phdr-name strong{font-size:22px;font-weight:700;line-height:1.15;color:#fff;white-space:nowrap}
+.phdr-name strong{font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.15;color:#fff;overflow-wrap:anywhere}
 .phdr-name strong em{font-style:normal;color:#a8e6c0}
-.phdr-name small{font-size:16px;color:rgba(255,255,255,.78);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.phdr-meta{display:flex;align-items:center;gap:28px;min-width:0}
-.phdr-time{font-size:16px;color:#fff;white-space:nowrap}
-.phdr-follow{display:flex;align-items:center;gap:14px;font-size:16px;color:#fff;white-space:nowrap}
+.phdr-name small{font-size:clamp(13px,1.2vw,16px);color:rgba(255,255,255,.78);margin-top:2px;overflow-wrap:anywhere}
+.phdr-meta{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:10px 28px;min-width:0}
+.phdr-time{font-size:clamp(13px,1.1vw,16px);color:#fff;white-space:nowrap}
+.phdr-follow{display:flex;align-items:center;gap:14px;font-size:clamp(13px,1.1vw,16px);color:#fff;white-space:nowrap}
 .phdr-follow a{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;transition:opacity .15s ease,transform .15s ease}
 .phdr-follow a:hover{opacity:.85;transform:translateY(-1px)}
 .phdr-follow a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .phdr-follow svg{display:block}
 
-/* Navigation bar: 77px, white */
-.phdr-main{height:77px;background:#fff;display:flex;align-items:center;gap:56px;padding:0 clamp(16px,3vw,40px);border-bottom:1px solid #e6ebe9}
-.phdr-nav{margin-left:auto;min-width:0}
-.phdr-nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:26px;height:77px}
-.phdr-nav a{position:relative;display:flex;align-items:center;height:77px;color:#102149;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+/* Navigation bar: white, menu centred in the column */
+.phdr-main{position:relative;background:#fff;border-bottom:1px solid #e6ebe9}
+.phdr-main .phdr-wrap{min-height:60px}
+.phdr-nav{flex:1 1 auto;min-width:0}
+.phdr-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(14px,1.8vw,26px)}
+.phdr-nav a{position:relative;display:flex;align-items:center;min-height:60px;color:#102149;font-size:clamp(13px,1.05vw,15px);font-weight:700;text-decoration:none;white-space:nowrap}
 .phdr-nav a:hover{color:#00583f}
 .phdr-nav a.is-active{color:#00583f}
 .phdr-nav a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#00583f;border-radius:2px 2px 0 0}
-.phdr-nav a:focus-visible,.phdr-toggle:focus-visible,.phdr-search input:focus-visible,.phdr-search button:focus-visible{outline:3px solid #00583f;outline-offset:2px}
+.phdr-nav a:focus-visible,.phdr-toggle:focus-visible{outline:3px solid #00583f;outline-offset:2px}
 
-/* Search: pill, 300 x 42 */
-.phdr-search{position:relative;flex:0 0 300px;width:300px;height:42px}
-.phdr-search input{width:100%;height:42px;border:1px solid #d6dcd9;border-radius:999px;background:#f4f6f5;padding:0 48px 0 18px;font:inherit;font-size:14px;color:#102149}
-.phdr-search input::placeholder{color:#8a9590}
-.phdr-search input:focus{outline:none;border-color:#00583f;background:#fff;box-shadow:0 0 0 3px rgba(0,88,63,.14)}
-.phdr-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#00583f;display:grid;place-items:center;cursor:pointer}
-
-/* Menu button: shown on smaller screens only */
-.phdr-toggle{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+/* Menu button: hidden on wide screens, shown when the menu collapses */
+.phdr-toggle{display:none;width:44px;height:44px;flex:0 0 44px;border:0;background:transparent;cursor:pointer;padding:0;flex-direction:column;justify-content:center;gap:5px;align-items:center;margin-left:auto}
 .phdr-toggle span:not(.cm-sr){display:block;width:24px;height:2px;background:#102149;border-radius:2px}
 
-/* Tablet: menu collapses into the button; top bar may wrap onto two lines */
-@media (max-width:1180px){
-  .phdr-top{height:auto;min-height:79px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-  .phdr-meta{flex-wrap:wrap;justify-content:flex-end}
-  .phdr-main{height:auto;min-height:77px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:12px}
+/* Tablet and smaller: menu collapses into the button and opens as an overlay */
+@media (max-width:1100px){
   .phdr-toggle{display:flex}
-  .phdr-nav{display:none;order:3;width:100%;margin-left:0}
+  .phdr-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 24px rgba(16,33,73,.14);max-height:70vh;overflow-y:auto;z-index:110}
   .phdr-nav.is-open{display:block}
-  .phdr-nav ul{flex-direction:column;align-items:stretch;height:auto;gap:0}
-  .phdr-nav a{height:auto;padding:12px 4px;border-bottom:1px solid #eef2f0;font-size:15px}
+  .phdr-nav ul{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:4px 27px}
+  .phdr-nav a{min-height:0;padding:13px 4px;border-bottom:1px solid #eef2f0;font-size:15px}
   .phdr-nav a.is-active::after{top:auto;bottom:0;height:3px}
-  .phdr-main .phdr-toggle{margin-left:auto}
-  .phdr-search{order:2;flex:1 1 280px;width:auto;max-width:100%}
 }
 
 /* Phone: stacked, no sideways scrolling */
+@media (max-width:700px){
+  .phdr-wrap{padding:0 17px}
+}
 @media (max-width:560px){
   .phdr-seal{width:52px;height:52px;flex-basis:52px;font-size:15px}
-  .phdr-name strong{font-size:18px;white-space:normal}
-  .phdr-name small{font-size:14px;white-space:normal}
-  .phdr-meta{gap:12px;width:100%;justify-content:space-between}
+  .phdr-meta{gap:8px 14px;width:100%;justify-content:space-between}
   .phdr-time{font-size:13px;white-space:normal}
   .phdr-follow{font-size:14px;gap:10px}
-  .phdr-search{flex-basis:100%}
 }
 
 /* Search results page */
