@@ -20,7 +20,7 @@ export async function getGalleryData():Promise<GalleryData>{
   return {available:true,categories:categories.data||[],albums:albums.data||[],photos:photos.data||[],videos:videos.data||[]};
  }catch{return empty}
 }
-export function galleryImage(path:string|null){return path&&/^\/images\/[a-z0-9_./-]+\.(png|jpg|jpeg|webp)$/i.test(path)&&!path.includes('..')?path:null}
+export function galleryImage(path:string|null){return path&&/^\/(?:images|media\/public-(?:images|documents))\/[a-z0-9_./-]+\.(png|jpg|jpeg|webp)$/i.test(path)&&!path.includes('..')?path:null}
 // Strictly allow supported YouTube IDs and known Facebook watch/reel/video URLs.
 // Never accept arbitrary HTML or use untrusted URLs as iframe sources.
 export function videoEmbed(platform:string,url:string):string|null{

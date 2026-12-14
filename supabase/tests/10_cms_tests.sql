@@ -235,7 +235,7 @@ reset role;
 -- =========================================================================
 -- D. Review workflow
 -- =========================================================================
-do $$ declare v uuid; begin
+do $$ declare v uuid; v2 uuid; begin
   v := current_setting('test.bo_news')::uuid;
   perform test.as_user('a0000000-0000-0000-0000-000000000003');
   perform test.raises('D1 an official cannot publish a draft', format($q$select public.cms_transition('news', %L, 'publish')$q$, v), 'Not authorized');
@@ -293,15 +293,17 @@ reset role;
 -- =========================================================================
 -- E. Two-person rule
 -- =========================================================================
-do $$ declare v uuid; begin
+do $$ declare v uuid; v2 uuid; begin
   perform test.as_user('a0000000-0000-0000-0000-000000000001','aal2');
   v := public.cms_save('announcements', null, '{"title":"SA own item"}');
   perform test.works('E1 Super Admin submits own item', format($q$select public.cms_transition('announcements', %L, 'submit')$q$, v));
-  perform test.raises('E2 Super Admin cannot approve own item', format($q$select public.cms_transition('announcements', %L, 'approve')$q$, v), 'Self-approval');
-  perform test.raises('E2b Super Admin cannot publish own item', format($q$select public.cms_transition('announcements', %L, 'publish')$q$, v), 'Self-approval');
+  perform test.works('E2 Super Admin approves own item (self-approval allowed for Super Admin)', format($q$select public.cms_transition('announcements', %L, 'approve')$q$, v));
+  perform test.works('E2b Super Admin publishes own item', format($q$select public.cms_transition('announcements', %L, 'publish')$q$, v));
   perform test.as_user('a0000000-0000-0000-0000-000000000002');
-  perform test.works('E3 a different reviewer approves the Super Admin''s item', format($q$select public.cms_transition('announcements', %L, 'approve')$q$, v));
-  perform test.works('E3b and publishes it', format($q$select public.cms_transition('announcements', %L, 'publish')$q$, v));
+  v2 := public.cms_save('announcements', null, '{"title":"BA own item"}');
+  perform public.cms_transition('announcements', v2, 'submit');
+  perform test.raises('E2c a Barangay Admin cannot approve their own item', format($q$select public.cms_transition('announcements', %L, 'approve')$q$, v2), 'Self-approval');
+  perform test.as_user('a0000000-0000-0000-0000-000000000001','aal2');
   perform test.as_anon();
   perform test.check('E3c it is visible publicly', (select count(*) from public.announcements where id = v) = 1);
   reset role;

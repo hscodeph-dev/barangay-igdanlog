@@ -1,69 +1,109 @@
+import '@/styles/dashboard-v2.css';
+import '@/styles/dashboard-theme.css';
 import Link from 'next/link';
-import {PhilippineClock} from '@/components/layout/philippine-clock';
-import {dashboardConfig,type DashboardRole} from '@/lib/dashboard-config';
-import type {DashboardData} from '@/lib/dashboard-data';
-import {signOut} from '@/app/admin/actions';
+import type { ReactNode } from 'react';
+import { dashboardConfig, type DashboardRole } from '@/lib/dashboard-config';
+import type { DashboardData } from '@/lib/dashboard-data';
+import { getDisplayName, getHomeData, getShellBadges } from '@/lib/dashboard-home';
+import { ThemeToggle } from '@/components/dashboards/theme-toggle';
+import { NotificationBell } from '@/components/dashboards/notification-bell';
+import { signOut } from '@/app/admin/actions';
+import { DashboardHome } from '@/components/dashboards/dashboard-home';
+import { SidebarNav } from '@/components/dashboards/sidebar-nav';
 
-const labels:Record<string,string>={announcements:'Announcements',news:'News & Updates',events:'Events',projects:'Projects',programs:'Programs',gallery_photos:'Gallery Photos',gallery_videos:'Gallery Videos',tournaments:'Tournaments',contact_inquiries:'Contact Inquiries'};
+const ICON: Record<string, string> = {
+  'Dashboard': '⌂', 'My Profile': '☺', 'My Submissions': '▤', 'Home Page': '⌂', 'Barangay Information': 'ⓘ', 'Officials': '♙',
+  'Announcements': '◉', 'News & Updates': '▤', 'Events': '▦', 'Services': '▥', 'Projects & Programs': '▰', 'SK Corner': '♧',
+  'Tournaments': '♜', 'Gallery': '▧', 'Documents': '▤', 'Emergency Information': '✚', 'Contact Information': '☎', 'FAQs': '?',
+  'Contact Inquiries': '✉', 'Users & Roles': '♙', 'Pending Approvals': '⏳', 'Activity Logs': '◷', 'Content Approvals': '✔',
+  'SK Content Approvals': '✔', 'SK Announcements': '◉', 'SK Events': '▦', 'SK Projects & Programs': '▰', 'SK Gallery': '▧',
+  'Tournament Management': '♜', 'Photo Management': '▧', 'Video Management': '▶', 'Photo Albums': '▧', 'SK Information': 'ⓘ',
+  'SK Officials': '♙', 'Program Categories': '▣', 'Event Categories': '▣', 'News Categories': '▣', 'Announcement Categories': '▣', 'Service Categories': '▣',
+};
 
-// Which record counts are relevant to which menu section.
-const sectionCounts:Record<string,string[]>={'Announcements':['announcements'],'News & Updates':['news'],'Events':['events'],'Projects & Programs':['projects','programs'],'Photo Management':['gallery_photos'],'Video Management':['gallery_videos'],'Gallery':['gallery_photos','gallery_videos'],'Tournaments':['tournaments'],'Contact Inquiries':['contact_inquiries']};
+// Quick actions on the home page open the matching screen (the New form when there is one).
+const QUICK: Record<string, { target: string; query?: string }> = {
+  'Create Announcement': { target: 'Announcements', query: 'new=1' }, 'Add News': { target: 'News & Updates', query: 'new=1' },
+  'Create Event': { target: 'Events', query: 'new=1' }, 'Add Tournament': { target: 'Tournament Management', query: 'new=1' },
+  'Add Tournament Info': { target: 'Tournament Management', query: 'new=1' }, 'Add Project': { target: 'Projects', query: 'new=1' },
+  'Upload Photos': { target: 'Photo Management', query: 'new=1' }, 'Add Video Link': { target: 'Video Management', query: 'new=1' },
+  'Manage Users': { target: 'Users & Roles' }, 'Manage Documents': { target: 'Documents' }, 'Review Approvals': { target: 'Content Approvals' },
+  'Create SK Announcement': { target: 'SK Announcements', query: 'new=1' }, 'Create SK Event': { target: 'SK Events', query: 'new=1' },
+  'Create Tournament': { target: 'Tournament Management', query: 'new=1' }, 'Add SK Project': { target: 'SK Projects & Programs', query: 'new=1' },
+  'Manage Teams': { target: 'Teams & Players' }, 'My Submissions': { target: 'My Submissions' }, 'View My Submissions': { target: 'My Submissions' },
+};
 
-export function DashboardShell({role,email,data,activeSlug}:{role:DashboardRole;email:string;data:DashboardData;activeSlug?:string}){
-  const c=dashboardConfig(role,data.assigned);
-  const active=activeSlug?c.nav.find(n=>n.slug===activeSlug):undefined;
-  const counts=Object.entries(data.counts).filter(([key])=>role==='super_admin'||(role.startsWith('sk')?['announcements','events','tournaments','projects','programs','gallery_photos','gallery_videos'].includes(key):['announcements','news','events','projects','programs','gallery_photos','contact_inquiries'].includes(key)));
-  const sectionStats=active?counts.filter(([key])=>(sectionCounts[active.label]||[]).includes(key)):[];
-  const hrefFor=(label:string)=>c.nav.find(n=>n.label===label)?.href||c.base;
-  const selectedSlug=active?active.slug:'';
+export async function DashboardShell({ role, email, data, activeSlug, children }: { role: DashboardRole; email: string; data: DashboardData; activeSlug?: string; children?: ReactNode }) {
+  const c = dashboardConfig(role, data.assigned);
+  const active = activeSlug ? c.nav.find((n) => n.slug === activeSlug) : undefined;
+  const badges = await getShellBadges(await currentUserId(), role);
+  const userId0 = await currentUserId();
+  const shownName = await getDisplayName(userId0, email);
+  const initials = shownName.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
 
-  return <div className="d15-app">
-    <aside className="d15-sidebar">
-      <div className="d15-brand"><span className="d15-seal">BI</span><div><strong>Barangay Igdanlog</strong><small>Taguig City, Metro Manila</small></div></div>
-      <div className="d15-navscroll">
-        <nav aria-label={`${c.title} navigation`}>
-          {c.nav.map((item,i)=><div key={item.href}>
-            <small>{i===0||c.nav[i-1]?.group!==item.group?item.group:''}</small>
-            <Link href={item.href} className={item.slug===selectedSlug?'selected':''} aria-current={item.slug===selectedSlug?'page':undefined}>{item.label}</Link>
-          </div>)}
-        </nav>
+  let body: ReactNode;
+  if (children) {
+    body = <div className="dv2-content">{children}</div>;
+  } else if (active) {
+    body = <div className="dv2-content"><h1 className="dv2-name">{active.label}</h1><p className="dv2-sub">This section is not available yet.</p></div>;
+  } else {
+    const home = await getHomeData(await currentUserId(), role, data.assigned, email);
+    const quick = c.actions
+      .map((a) => ({ a, t: QUICK[a] }))
+      .filter((x): x is { a: string; t: { target: string; query?: string } } => Boolean(x.t))
+      .map(({ a, t }) => {
+        const nav = c.nav.find((n) => n.label === t.target);
+        return nav ? { label: a, href: nav.href + (t.query ? `?${t.query}` : '') } : null;
+      })
+      .filter((x): x is { label: string; href: string } => x !== null);
+    const mine = role === 'barangay_official' || role === 'sk_official' || role === 'content_editor';
+    body = <div className="dv2-content"><DashboardHome data={home} title={c.title} quick={quick} mineLabel={mine} /></div>;
+  }
+
+  const headings = c.nav.map((item, i) => (i === 0 || c.nav[i - 1].group !== item.group ? item.group : null));
+  return (
+    <div className="dv2-app">
+      <aside className="dv2-side">
+        <div className="dv2-brand"><span className="dv2-seal" aria-hidden="true">BI</span><div><strong>Barangay Igdanlog</strong><small>Taguig City, Metro Manila</small></div></div>
+        <SidebarNav label={`${c.title} navigation`}>
+          {c.nav.map((item, i) => {
+            const heading = headings[i];
+            const current = activeSlug ? item.slug === activeSlug : item.slug === '' && !activeSlug;
+            const isApprovals = item.label === 'Content Approvals' || item.label === 'SK Content Approvals';
+            return (
+              <div key={item.href}>
+                {heading ? <p className="dv2-group">{heading}</p> : null}
+                <Link href={item.href} aria-current={current ? 'page' : undefined}>
+                  <span className="dv2-ico" aria-hidden="true">{ICON[item.label] ?? '▣'}</span>
+                  <span>{item.label}</span>
+                  {isApprovals && badges.waiting > 0 ? <span className="dv2-badge">{badges.waiting}</span> : null}
+                </Link>
+              </div>
+            );
+          })}
+        </SidebarNav>
+        <div className="dv2-foot"><Link href="/">View website ↗</Link></div>
+      </aside>
+
+      <div className="dv2-main">
+        <header className="dv2-top">
+          <NotificationBell />
+          <ThemeToggle />
+          <div className="dv2-acct">
+            <span className="dv2-avatar" aria-hidden="true">{initials}</span>
+            <div><strong>{shownName}</strong><small>{c.title}</small></div>
+            <form action={signOut}><button className="dv2-signout" type="submit">Sign out</button></form>
+          </div>
+        </header>
+        {body}
       </div>
-      <Link className="d15-view" href="/">↗ View Website</Link>
-    </aside>
-
-    <div className="d15-main">
-      <header className="d15-top">
-        <div><strong>Barangay Igdanlog</strong><small>Taguig City, Metro Manila</small></div>
-        <div className="d15-clock"><PhilippineClock/></div>
-        <div className="d15-account"><span>♟</span><div><strong>{email}</strong><small>{c.title}</small></div></div>
-      </header>
-
-      {active?<main className="d15-content" id="overview">
-        <div className="d15-greeting">
-          <div><h1>{active.label}</h1><p><Link href={c.base}>← Back to dashboard</Link></p></div>
-          <span className="d15-role">{c.title}</span>
-        </div>
-        {sectionStats.length>0&&<div className="d15-stats">{sectionStats.map(([key,value])=><article key={key}><span className="d15-stat-icon">▣</span><div><small>{labels[key]||key}</small><strong>{value===null?'Unavailable':value.toLocaleString('en-PH')}</strong></div></article>)}</div>}
-        {active.slug==='my-profile'?<section className="d15-panel"><h2>My Account</h2><p>{email}</p><form action={signOut}><button className="d15-logout">Sign Out</button></form></section>
-        :active.slug==='my-submissions'?<section className="d15-panel"><h2>My Submissions</h2><p>Submission workflow will be enabled after authorization and audit controls are complete.</p></section>
-        :<section className="d15-panel"><h2>{active.label}</h2><p>The management workflow for this section is pending implementation. Editing stays disabled until server-authorized workflows and audit controls are in place.</p>{sectionStats.length>0&&<p>Counts above reflect database records your account can access.</p>}</section>}
-      </main>
-
-      :<main className="d15-content" id="overview">
-        <div className="d15-greeting"><div><h1>{c.title} Dashboard</h1><p>Welcome to your authorized Barangay Igdanlog workspace.</p></div><span className="d15-role">{c.title}</span></div>
-        <div className="d15-stats">{counts.map(([key,value])=><article key={key}><span className="d15-stat-icon">▣</span><div><small>{labels[key]||key}</small><strong>{value===null?'Unavailable':value.toLocaleString('en-PH')}</strong></div></article>)}</div>
-        <div className="d15-panels">
-          <section className="d15-panel"><h2>Content Overview</h2><p>Counts above reflect accessible database records. Unavailable metrics are not estimated.</p><div className="d15-bars">{counts.slice(0,5).map(([key,value])=><div key={key}><span>{labels[key]}</span><b>{value??'—'}</b></div>)}</div></section>
-          <section className="d15-panel"><h2>Quick Actions</h2><div className="d15-actions">{c.actions.map(x=><span key={x} title="CMS editor scheduled for Phase 15 completion">{x}</span>)}</div><p>Editing actions remain disabled until server-authorized workflows are implemented.</p></section>
-        </div>
-        <div className="d15-panels">
-          <section className="d15-panel"><h2>Recent Activity</h2>{data.recent.length?data.recent.map(x=><p key={x.id}>{x.action} · {x.created_at.slice(0,10)}</p>):<p>No authorized recent activity available.</p>}</section>
-          <section className="d15-panel"><h2>Dashboard Modules</h2><div className="d15-modules">{c.modules.map(x=><article key={x}><strong><Link href={hrefFor(x)}>{x}</Link></strong><small>Management workflow pending implementation</small></article>)}</div></section>
-        </div>
-        <section className="d15-panel"><h2>Additional Widgets</h2><div className="d15-widgets">{c.widgets.map(x=><article key={x}><strong>{x}</strong><p>No verified data is available for this widget yet.</p></article>)}</div></section>
-        <section className="d15-panel" id="profile"><h2>My Account</h2><p>{email}</p><form action={signOut}><button className="d15-logout">Sign Out</button></form></section>
-        <section id="submissions" className="d15-panel"><h2>My Submissions</h2><p>Submission workflow will be enabled after authorization and audit controls are complete.</p></section>
-      </main>}
     </div>
-  </div>
+  );
+}
+
+async function currentUserId(): Promise<string> {
+  const { createClient } = await import('@/lib/supabase/server');
+  const client = await createClient();
+  const { data: { user } } = await client.auth.getUser();
+  return user?.id ?? '';
 }

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { publicNavigation } from "@/constants/public-navigation";
 
-export function PublicMenu() {
+export function PublicMenu({ items }: { items?: { label: string; href: string }[] }) {
   const path = usePathname();
 
   // Store the path the mobile menu was opened on. Navigating to another
@@ -44,7 +44,7 @@ export function PublicMenu() {
         className={"ig-menu" + (mobile ? " ig-menu-open" : "")}
         aria-label="Main navigation"
       >
-        {publicNavigation.map((item) => (
+        {(items ?? publicNavigation).map((item) => (
           <div className="ig-nav-item" key={item.href}>
             <div className="ig-nav-line">
               <Link

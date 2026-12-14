@@ -1,0 +1,84 @@
+/* Dashboard layout (all roles). Scoped to .dv2 so the rest of the site is unchanged. */
+.dv2-app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;background:#f3f6f5;color:#102149;font-family:Arial,Helvetica,sans-serif}
+.dv2-side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff;border-right:1px solid #e1e9e6}
+.dv2-brand{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid #edf2f0}
+.dv2-seal{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid #d7b651;color:#006343;font-weight:900;font-size:15px}
+.dv2-brand strong{display:block;font-size:16px}
+.dv2-brand small{font-size:11px;color:#5a6b80}
+.dv2-nav{flex:1;overflow-y:auto;padding:10px 10px 16px}
+.dv2-group{margin:14px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#6b7a90}
+.dv2-nav a{display:flex;align-items:center;gap:10px;margin:2px 0;padding:9px 12px;border-radius:8px;color:#102149;font-size:14px;text-decoration:none}
+.dv2-nav a:hover{background:#f1f6f4}
+.dv2-nav a[aria-current=page]{background:#006343;color:#fff;font-weight:700}
+.dv2-nav a[aria-current=page] .dv2-ico{color:#fff}
+.dv2-ico{width:20px;text-align:center;color:#006343;flex:0 0 auto}
+.dv2-badge{margin-left:auto;min-width:22px;padding:2px 7px;border-radius:999px;background:#e0364f;color:#fff;font-size:11px;font-weight:700;text-align:center}
+.dv2-foot{padding:12px 14px;border-top:1px solid #edf2f0}
+.dv2-foot a{display:block;text-align:center;padding:10px;border-radius:8px;background:#e6f5ed;color:#006343;font-weight:700;text-decoration:none;font-size:14px}
+.dv2-main{min-width:0;display:flex;flex-direction:column}
+.dv2-top{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:14px 28px;background:#fff;border-bottom:1px solid #e1e9e6}
+.dv2-bell{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f1f6f4;color:#006343;text-decoration:none;font-size:18px}
+.dv2-bell b{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e0364f;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.dv2-acct{display:flex;align-items:center;gap:10px}
+.dv2-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#006343;color:#fff;font-weight:700;font-size:14px}
+.dv2-acct strong{display:block;font-size:13px}
+.dv2-acct small{font-size:12px;color:#5a6b80}
+.dv2-signout{border:1px solid #c9d6d1;background:#fff;border-radius:6px;padding:5px 10px;font:inherit;font-size:12px;color:#006343;cursor:pointer}
+.dv2-content{padding:24px 28px 40px;min-width:0}
+
+.dv2-home{display:grid;gap:18px}
+.dv2-greet{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.dv2-hello{margin:0;font-size:15px;color:#5a6b80}
+.dv2-name{margin:2px 0 4px;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.dv2-sub{margin:0;font-size:14px;color:#5a6b80}
+.dv2-clock{font-size:14px;font-weight:700;color:#102149;text-align:right}
+.dv2-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.dv2-stat{display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid #e1e9e6;border-radius:12px;color:#102149;text-decoration:none;min-width:0}
+.dv2-stat:hover{border-color:#b9d8c8}
+.dv2-stat-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font-size:18px;flex:0 0 auto}
+.dv2-stat-label{display:block;font-size:12px;color:#5a6b80}
+.dv2-stat-value{display:block;font-size:24px;font-weight:800}
+.dv2-grid{display:grid;gap:18px}
+.dv2-row-2{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.dv2-row-3{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr)}
+.dv2-span-2{grid-column:span 1}
+.dv2-span-3{grid-column:1/-1}
+.dv2-card{background:#fff;border:1px solid #e1e9e6;border-radius:14px;padding:18px;min-width:0}
+.dv2-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dv2-card-head h2{margin:0;font-size:17px;font-weight:700}
+.dv2-empty{margin:0;padding:14px;border:1px dashed #c9d6d1;border-radius:8px;color:#5a6b80;font-size:13px}
+.dv2-donut-wrap{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;align-items:center}
+.dv2-donut{position:relative;width:180px;height:180px;border-radius:50%}
+.dv2-donut-hole{position:absolute;inset:32px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.dv2-donut-hole strong{font-size:22px}
+.dv2-donut-hole small{font-size:12px;color:#5a6b80}
+.dv2-legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dv2-legend li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;font-size:13px}
+.dv2-dot{width:10px;height:10px;border-radius:50%}
+.dv2-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dv2-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #edf2f0;border-radius:10px}
+.dv2-list strong{display:block;font-size:14px}
+.dv2-list small{font-size:12px;color:#5a6b80}
+.dv2-status{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.dv2-st-draft{background:#eef1f4;color:#3f5166}
+.dv2-st-pending{background:#fff3d6;color:#7a5200}
+.dv2-st-approved{background:#e0efff;color:#0f4c8a}
+.dv2-st-published{background:#e4f5ed;color:#006343}
+.dv2-st-rejected{background:#fdeeee;color:#9b1c1c}
+.dv2-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dv2-quick-btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px;border-radius:10px;background:#e6f5ed;color:#006343;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
+.dv2-quick-btn:hover{background:#d6eee1}
+.dv2-activity{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.dv2-activity li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf2f0}
+.dv2-activity small{margin-left:auto;color:#5a6b80;font-size:12px}
+.dv2-act-who{font-weight:700}
+.dv2-note{margin:0;font-size:13px;color:#6b4b00;background:#fff7e6;border:1px solid #f0d9a6;padding:10px 12px;border-radius:8px}
+@media(max-width:1200px){.dv2-row-2,.dv2-row-3{grid-template-columns:1fr 1fr}.dv2-span-2{grid-column:1/-1}}
+@media(max-width:860px){
+  .dv2-app{grid-template-columns:1fr}
+  .dv2-side{position:static;height:auto}
+  .dv2-row-2,.dv2-row-3{grid-template-columns:1fr}
+  .dv2-donut-wrap{grid-template-columns:1fr;justify-items:center}
+  .dv2-content{padding:16px}
+  .dv2-name{font-size:26px}
+}

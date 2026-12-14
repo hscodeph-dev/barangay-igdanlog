@@ -1,0 +1,79 @@
+/* Public website header (two bars). Colours: dark green top bar, white navigation bar, navy text. */
+.phdr{font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;overflow:hidden}
+.phdr *{box-sizing:border-box}
+
+/* Top bar: 79px, dark green */
+.phdr-top{height:79px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,3vw,40px);color:#fff}
+.phdr-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;min-width:0}
+.phdr-seal{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:#fff;border:3px solid #d4af37;box-shadow:0 0 0 2px rgba(212,175,55,.25);display:grid;place-items:center;color:#00583f;font-weight:800;font-size:17px;overflow:hidden}
+.phdr-seal img{width:100%;height:100%;object-fit:contain}
+.phdr-name{display:grid;min-width:0}
+.phdr-name strong{font-size:22px;font-weight:700;line-height:1.15;color:#fff;white-space:nowrap}
+.phdr-name strong em{font-style:normal;color:#a8e6c0}
+.phdr-name small{font-size:16px;color:rgba(255,255,255,.78);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phdr-meta{display:flex;align-items:center;gap:28px;min-width:0}
+.phdr-time{font-size:16px;color:#fff;white-space:nowrap}
+.phdr-follow{display:flex;align-items:center;gap:14px;font-size:16px;color:#fff;white-space:nowrap}
+.phdr-follow a{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;transition:opacity .15s ease,transform .15s ease}
+.phdr-follow a:hover{opacity:.85;transform:translateY(-1px)}
+.phdr-follow a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.phdr-follow svg{display:block}
+
+/* Navigation bar: 77px, white */
+.phdr-main{height:77px;background:#fff;display:flex;align-items:center;gap:56px;padding:0 clamp(16px,3vw,40px);border-bottom:1px solid #e6ebe9}
+.phdr-nav{margin-left:auto;min-width:0}
+.phdr-nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:26px;height:77px}
+.phdr-nav a{position:relative;display:flex;align-items:center;height:77px;color:#102149;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.phdr-nav a:hover{color:#00583f}
+.phdr-nav a.is-active{color:#00583f}
+.phdr-nav a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#00583f;border-radius:2px 2px 0 0}
+.phdr-nav a:focus-visible,.phdr-toggle:focus-visible,.phdr-search input:focus-visible,.phdr-search button:focus-visible{outline:3px solid #00583f;outline-offset:2px}
+
+/* Search: pill, 300 x 42 */
+.phdr-search{position:relative;flex:0 0 300px;width:300px;height:42px}
+.phdr-search input{width:100%;height:42px;border:1px solid #d6dcd9;border-radius:999px;background:#f4f6f5;padding:0 48px 0 18px;font:inherit;font-size:14px;color:#102149}
+.phdr-search input::placeholder{color:#8a9590}
+.phdr-search input:focus{outline:none;border-color:#00583f;background:#fff;box-shadow:0 0 0 3px rgba(0,88,63,.14)}
+.phdr-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#00583f;display:grid;place-items:center;cursor:pointer}
+
+/* Menu button: shown on smaller screens only */
+.phdr-toggle{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+.phdr-toggle span:not(.cm-sr){display:block;width:24px;height:2px;background:#102149;border-radius:2px}
+
+/* Tablet: menu collapses into the button; top bar may wrap onto two lines */
+@media (max-width:1180px){
+  .phdr-top{height:auto;min-height:79px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  .phdr-meta{flex-wrap:wrap;justify-content:flex-end}
+  .phdr-main{height:auto;min-height:77px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:12px}
+  .phdr-toggle{display:flex}
+  .phdr-nav{display:none;order:3;width:100%;margin-left:0}
+  .phdr-nav.is-open{display:block}
+  .phdr-nav ul{flex-direction:column;align-items:stretch;height:auto;gap:0}
+  .phdr-nav a{height:auto;padding:12px 4px;border-bottom:1px solid #eef2f0;font-size:15px}
+  .phdr-nav a.is-active::after{top:auto;bottom:0;height:3px}
+  .phdr-main .phdr-toggle{margin-left:auto}
+  .phdr-search{order:2;flex:1 1 280px;width:auto;max-width:100%}
+}
+
+/* Phone: stacked, no sideways scrolling */
+@media (max-width:560px){
+  .phdr-seal{width:52px;height:52px;flex-basis:52px;font-size:15px}
+  .phdr-name strong{font-size:18px;white-space:normal}
+  .phdr-name small{font-size:14px;white-space:normal}
+  .phdr-meta{gap:12px;width:100%;justify-content:space-between}
+  .phdr-time{font-size:13px;white-space:normal}
+  .phdr-follow{font-size:14px;gap:10px}
+  .phdr-search{flex-basis:100%}
+}
+
+/* Search results page */
+.phdr-results{max-width:900px;margin:0 auto;padding:32px clamp(16px,4vw,40px);color:#102149;font-family:Arial,Helvetica,sans-serif}
+.phdr-results h1{font-size:28px;margin:0 0 16px}
+.phdr-results-form{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.phdr-results-form input{flex:1 1 260px;height:44px;border:1px solid #d6dcd9;border-radius:999px;padding:0 18px;font:inherit}
+.phdr-results-form button{height:44px;padding:0 22px;border:0;border-radius:999px;background:#00583f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.phdr-results-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.phdr-results-list li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border:1px solid #e6ebe9;border-radius:10px}
+.phdr-results-list span{font-size:12px;font-weight:700;color:#00583f;text-transform:uppercase;letter-spacing:.04em;min-width:64px}
+.phdr-results-list a{color:#102149;font-weight:700;text-decoration:none}
+.phdr-results-list a:hover{text-decoration:underline}
