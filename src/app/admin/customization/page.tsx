@@ -52,6 +52,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
           social={{
             facebook: socialFor('facebook') ?? { platform: 'facebook', url: '', enabled: false },
             youtube: socialFor('youtube') ?? { platform: 'youtube', url: '', enabled: false },
+            instagram: socialFor('instagram') ?? { platform: 'instagram', url: '', enabled: false },
             tiktok: socialFor('tiktok') ?? { platform: 'tiktok', url: '', enabled: false },
           }}
         />
