@@ -6,7 +6,6 @@ import { getPublishedCustomization } from '@/lib/website-customization';
 import { createClient } from '@/lib/supabase/server';
 import { DashboardShell } from '@/components/dashboards/dashboard-shell';
 import { IdentityForm } from '@/components/admin/identity-form';
-import { NavEditor, type NavRow } from '@/components/admin/nav-editor';
 import { AppearanceForm, SiteDetailsForm } from '@/components/admin/site-forms';
 import { Notice } from '@/components/cms/notice';
 
@@ -19,8 +18,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
   const settings = await getPublishedCustomization();
   const client = await createClient();
 
-  const nav = await client.from('navigation_items').select('label,href,enabled').order('display_order');
-  const navRows: NavRow[] = ((nav.data ?? []) as { label: string; href: string; enabled: boolean }[]).map((r) => ({ label: r.label, href: r.href, enabled: r.enabled }));
   const appearance = await client.from('website_appearance').select('primary_color,secondary_color').maybeSingle();
   const social = await client.from('social_media_links').select('platform,url,enabled');
   const socialRows = (social.data ?? []) as { platform: string; url: string; enabled: boolean }[];
@@ -39,11 +36,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
       <section className="d15-panel">
         <h2>Website name and tagline</h2>
         <IdentityForm name={settings.website_name} tagline={settings.tagline} />
-      </section>
-
-      <section className="d15-panel" id="navigation">
-        <h2>Navigation menu</h2>
-        <NavEditor initial={navRows} />
       </section>
 
       <section className="d15-panel">

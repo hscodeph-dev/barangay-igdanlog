@@ -5,7 +5,7 @@ import { HeaderNav } from './header-nav';
 import { HeaderSearch } from './header-search';
 import { SocialIcon } from './social-icons';
 import { publicBrand, publicNavigation } from '@/constants/public-navigation';
-import { getPublicNavigation, getPublicSocial, getPublishedCustomization } from '@/lib/website-customization';
+import { getPublicSocial, getPublishedCustomization } from '@/lib/website-customization';
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 const SOCIAL_LABEL: Record<string, string> = { facebook: 'Facebook', youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok' };
@@ -15,7 +15,6 @@ const SOCIAL_ORDER = ['facebook', 'youtube', 'instagram', 'tiktok'];
 // navigation bar (menu and search). The menu and social links come from the Website Customization page.
 export async function PublicHeader() {
   const site = await getPublishedCustomization();
-  const nav = await getPublicNavigation(publicNavigation);
   const social = (await getPublicSocial())
     .filter((s) => SOCIAL_ORDER.includes(s.platform))
     .sort((a, b) => SOCIAL_ORDER.indexOf(a.platform) - SOCIAL_ORDER.indexOf(b.platform));
@@ -53,7 +52,7 @@ export async function PublicHeader() {
         </div>
       </div>
       <div className="phdr-main">
-        <HeaderNav items={nav} />
+        <HeaderNav items={publicNavigation} />
         <HeaderSearch />
       </div>
     </header>
