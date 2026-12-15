@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { publishList, restoreListRevision, saveListDraft } from '@/app/admin/cms/homepage/list-actions';
+import { publishList, saveListDraft } from '@/app/admin/cms/homepage/list-actions';
 import { LIST_CAP, LIST_LABEL, LIST_SOURCE, validateListContent, type ListContent, type ListKey } from '@/lib/homepage-lists';
 import type { HeroRevision } from '@/components/cms/hero-editor';
 
@@ -10,16 +10,12 @@ type Status = { tone: 'success' | 'error'; text: string } | null;
 type Busy = null | 'save' | 'publish' | 'restore';
 type Option = { id: string; title: string };
 
-function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
-}
 
 export function ListSectionEditor({
   section,
   initialDraft,
   published,
   hasDraft,
-  revisions,
   options,
   titles,
 }: {
@@ -120,24 +116,6 @@ export function ListSectionEditor({
     router.refresh();
   }
 
-  async function handleRestore(id: string) {
-    if (dirty) {
-      setStatus({ tone: 'error', text: 'Save or undo your changes before loading an earlier version.' });
-      return;
-    }
-    if (!window.confirm('Load this earlier version into the draft? It will not go live until you publish.')) return;
-    setBusy('restore');
-    setStatus(null);
-    const result = await restoreListRevision(id);
-    setBusy(null);
-    if (!result.ok) {
-      setStatus({ tone: 'error', text: result.error });
-      return;
-    }
-    setStatus({ tone: 'success', text: result.message });
-    router.refresh();
-  }
-
   const pillClass = dirty ? 'is-dirty' : draftExists ? 'is-draft' : 'is-live';
   const pillText = dirty ? 'Unsaved changes' : draftExists ? 'Draft saved, not published' : 'Published';
 
@@ -154,6 +132,20 @@ export function ListSectionEditor({
         </p>
 
         <form onSubmit={(event) => { event.preventDefault(); void handleSave(); }}>
+          {section === 'emergency' ? (
+            <>
+              <div className="hcms-field hcms-wide">
+                <label htmlFor="emergency-heading">Heading</label>
+                <input id="emergency-heading" type="text" maxLength={120} value={form.heading ?? ''} placeholder="Emergency Information" onChange={(e) => setForm((f) => ({ ...f, heading: e.target.value }))} />
+                <span className="hcms-hint">Leave empty to show the standard heading.</span>
+              </div>
+              <div className="hcms-field hcms-wide">
+                <label htmlFor="emergency-body">Description</label>
+                <textarea id="emergency-body" maxLength={600} value={form.body ?? ''} onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))} />
+                <span className="hcms-hint">Only list verified hotline numbers below. Nothing is shown from this box until you publish.</span>
+              </div>
+            </>
+          ) : null}
           <label className="hcms-check">
             <input type="checkbox" checked={form.visible} onChange={(e) => setForm((f) => ({ ...f, visible: e.target.checked }))} />
             Show this list on the public homepage
@@ -211,33 +203,18 @@ export function ListSectionEditor({
 
         {status ? <p className={`hcms-status is-${status.tone}`} role="status" aria-live="polite">{status.text}</p> : null}
 
-        <div className="hcms-revisions">
-          <h3>Earlier published versions</h3>
-          {revisions.length === 0 ? (
-            <p className="hcms-hint">No earlier versions yet. A version is saved each time you publish.</p>
-          ) : (
-            <ul>
-              {revisions.map((r) => (
-                <li key={r.id}>
-                  <span>{formatDate(r.published_at)}</span>
-                  {r.restorable ? (
-                    <button type="button" className="cm-btn cm-btn-ghost cm-btn-sm" onClick={() => handleRestore(r.id)} disabled={busy !== null}>
-                      Load into draft
-                    </button>
-                  ) : (
-                    <small className="hcms-hint">Cannot be restored</small>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </section>
 
       <aside className="hcms-preview" aria-label="Live preview">
         <h2>Live preview</h2>
         <div className="hcms-frame hcms-frame-desktop">
           <div className="p4-home">
+            {section === 'emergency' && form.visible ? (
+              <div className="p4-group">
+                <h2>{form.heading || 'Emergency Information'}</h2>
+                {form.body ? <p className="p4-group-intro">{form.body}</p> : null}
+              </div>
+            ) : null}
             {form.visible ? (
               form.items.length > 0 ? (
                 <ol className="hcms-items hcms-items-plain">

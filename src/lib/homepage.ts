@@ -55,6 +55,9 @@ const LIST_COLUMNS: Record<string, string> = {
   projects: 'id,slug,title,summary,image_path,status',
   programs: 'id,slug,title,summary,image_path',
   gallery_photos: 'id,title,caption,image_path',
+  // Verified statistics show their value, reference date and source. Emergency contacts show name, phone and description.
+  population_statistics: 'id,title:metric_label,metric_value,as_of_date,source_label',
+  emergency_contacts: 'id,title:name,phone,description',
 };
 
 function toItem(section: ListKey, table: string, r: Row): HomeItem | null {
@@ -86,6 +89,20 @@ function toItem(section: ListKey, table: string, r: Row): HomeItem | null {
       ...base, summary: str(r.summary) ?? '', destination_href: slug ? `/projects/programs/${slug}` : null,
     };
     case 'gallery_photos': return { ...base, summary: str(r.caption) ?? '', destination_href: '/gallery' };
+    case 'population_statistics': {
+      const value = typeof r.metric_value === 'number' ? r.metric_value.toLocaleString('en-PH') : (str(r.metric_value) ?? '');
+      const asOf = str(r.as_of_date);
+      const source = str(r.source_label);
+      return {
+        ...base,
+        metric_value: value,
+        metric_label: asOf ? `As of ${asOf}` : null,
+        summary: source ? `Source: ${source}` : '',
+      };
+    }
+    case 'emergency_contacts': return {
+      ...base, summary: str(r.description) ?? '', status_label: str(r.phone),
+    };
     default: return null;
   }
 }

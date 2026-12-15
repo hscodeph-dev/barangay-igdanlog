@@ -6,3 +6,6 @@
 
 /* Custom uploaded icon inside a quick access circle. */
 .p4-icon-img{display:block;width:60%;height:60%;object-fit:contain}
+
+/* Description under a homepage group heading (used by Emergency Information). */
+.p4-group-intro{font-size:14px;color:#334660;margin:0 0 12px;max-width:640px;overflow-wrap:anywhere}
