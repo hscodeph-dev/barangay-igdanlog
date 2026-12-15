@@ -36,7 +36,8 @@ const NAV: { key: Key; label: string }[] = [
   ...LIST_SECTIONS.map((k) => ({ key: k as Key, label: LIST_LABEL[k] })),
 ];
 
-const LATER = ['Barangay Statistics', 'Emergency Information'];
+// Every homepage section is now managed on this screen.
+const LATER: string[] = [];
 
 function parseSection(value: string | undefined): Key {
   return value === 'welcome' || value === 'introduction' || value === 'quick_access' || isListKey(value) ? value : 'hero';

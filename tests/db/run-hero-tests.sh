@@ -17,5 +17,8 @@ su postgres -c "psql -q -d hero_test -v ON_ERROR_STOP=1 -f tests/db/list_setup_s
 step supabase/migrations/202612330001_home_lists_cms.sql
 step supabase/migrations/202612340001_publish_visibility_fix.sql
 step supabase/migrations/202612350001_quick_icon_upload.sql
+step supabase/migrations/202612360001_stats_emergency_lists.sql
+step supabase/migrations/202612370001_emergency_text.sql
 tests tests/db/quick_access_tests.sql
 tests tests/db/list_tests.sql
+tests tests/db/stats_emergency_tests.sql

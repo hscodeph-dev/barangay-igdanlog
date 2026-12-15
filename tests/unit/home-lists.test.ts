@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIST_CAP, LIST_SOURCE, readListContent, validateListContent } from '@/lib/homepage-lists';
+import { LIST_CAP, LIST_SOURCE, LIST_TITLE_COLUMN, readListContent, validateListContent } from '@/lib/homepage-lists';
 
 const ID_A = '10000000-0000-0000-0000-000000000001';
 const ID_B = '10000000-0000-0000-0000-000000000002';
@@ -43,5 +43,23 @@ describe('homepage list rules', () => {
     ], true);
     expect(r.items).toEqual([{ source: 'news', id: ID_A, featured: true }]);
     expect(readListContent([{ source: 'news', id: ID_B, featured: false }], false).visible).toBe(false);
+  });
+
+  it('quick facts and emergency information select from their own tables', () => {
+    expect(LIST_SOURCE.statistics).toBe('population_statistics');
+    expect(LIST_SOURCE.emergency).toBe('emergency_contacts');
+    expect(LIST_TITLE_COLUMN.statistics).toBe('metric_label');
+    expect(LIST_TITLE_COLUMN.emergency).toBe('name');
+    expect(validateListContent('statistics', { visible: true, items: [{ source: 'population_statistics', id: ID_A, featured: false }] }).ok).toBe(true);
+    expect(validateListContent('emergency', { visible: true, items: [{ source: 'population_statistics', id: ID_A, featured: false }] }).ok).toBe(false);
+  });
+
+  it('emergency heading and description have limits and are optional', () => {
+    expect(validateListContent('emergency', { visible: true, heading: 'x'.repeat(121), items: [] }).ok).toBe(false);
+    expect(validateListContent('emergency', { visible: true, body: 'x'.repeat(601), items: [] }).ok).toBe(false);
+    const ok = validateListContent('emergency', { visible: true, heading: 'Emergency hotlines', body: 'Verified only.', items: [] });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.value.heading).toBe('Emergency hotlines');
+    expect(validateListContent('emergency', { visible: true, items: [] }).ok).toBe(true);
   });
 });
