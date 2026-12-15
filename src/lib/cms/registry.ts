@@ -185,17 +185,7 @@ export const cmsModules: Record<string, CmsModuleDef> = {
 };
 
 const homepageSections: KeyedSection[] = [
-  { key: 'welcome', label: 'Welcome message', hint: 'Short welcome text under the hero.' },
-  { key: 'introduction', label: 'Barangay introduction', hint: 'Introductory paragraph for the homepage.' },
-  { key: 'quick_access', label: 'Quick access links', hint: 'Links to the main sections.' },
-  { key: 'announcements', label: 'Announcements list', hint: 'Heading for the featured announcements.' },
-  { key: 'news', label: 'News list', hint: 'Heading for the featured news.' },
-  { key: 'events', label: 'Events list', hint: 'Heading for the upcoming events.' },
-  { key: 'tournaments', label: 'Tournaments list', hint: 'Heading for the featured tournaments.' },
-  { key: 'projects', label: 'Projects list', hint: 'Heading for the featured projects.' },
-  { key: 'programs', label: 'Programs list', hint: 'Heading for the community programs.' },
   { key: 'statistics', label: 'Quick facts', hint: 'Heading for the published statistics.' },
-  { key: 'gallery', label: 'Photo highlights', hint: 'Heading for the photo highlights.' },
   { key: 'emergency', label: 'Emergency information', hint: 'Heading for the emergency information.' },
 ];
 

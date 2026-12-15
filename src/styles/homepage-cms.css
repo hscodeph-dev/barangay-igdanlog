@@ -52,3 +52,8 @@
 @media (max-width:1280px){.hcms{grid-template-columns:200px minmax(0,1fr)}.hcms-preview{grid-column:1/-1}}
 @media (max-width:900px){.hcms{grid-template-columns:minmax(0,1fr)}.hcms-nav ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.hcms-grid,.hcms-image{grid-template-columns:minmax(0,1fr)}.hcms-thumb{width:100%;height:150px}.hcms-nav ol{grid-template-columns:minmax(0,1fr)}}
+
+/* Section list links (the list is rendered by the page). */
+.hcms-nav a{display:flex;flex-direction:column;width:100%;text-align:left;padding:9px 10px;border-radius:8px;font-size:13px;color:#334660;text-decoration:none}
+.hcms-nav a:hover{background:#f2f7f4}
+.hcms-nav a[aria-current="true"]{background:#e6f5ed;color:#006343;font-weight:800}

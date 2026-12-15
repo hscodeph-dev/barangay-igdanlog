@@ -3,7 +3,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/browser';
-import { publishHero, restoreHeroRevision, saveHeroDraft } from '@/app/admin/cms/homepage/actions';
+import { publishHero, saveHeroDraft } from '@/app/admin/cms/homepage/actions';
 import {
   HERO_DEFAULTS,
   HERO_IMAGE_MAX_BYTES,
@@ -23,12 +23,6 @@ type Busy = null | 'upload' | 'save' | 'publish' | 'restore';
 type Mode = 'desktop' | 'tablet' | 'mobile';
 type ImageType = (typeof HERO_IMAGE_TYPES)[number];
 
-const SECTION_NAMES = [
-  'Hero Banner', 'Welcome Message', 'Barangay Introduction', 'Quick Access Services', 'Latest Announcements',
-  'Latest News', 'Upcoming Events', 'Featured Tournaments', 'Featured Projects', 'Community Programs',
-  'Barangay Statistics', 'Photo Highlights', 'Emergency Information',
-];
-
 const EXTENSION: Record<ImageType, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
 // Checks the first bytes of the file, so a renamed non-image file is rejected before upload.
@@ -43,15 +37,11 @@ function detectImageType(head: Uint8Array): ImageType | null {
   return null;
 }
 
-function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
-}
 
 export function HeroEditor({
   initialDraft,
   published,
   hasDraft,
-  revisions,
   supabaseUrl,
 }: {
   initialDraft: HeroContent | null;
@@ -176,44 +166,12 @@ export function HeroEditor({
     router.refresh();
   }
 
-  async function handleRestore(id: string) {
-    if (dirty) {
-      setStatus({ tone: 'error', text: 'Save or undo your changes before loading an earlier version.' });
-      return;
-    }
-    if (!window.confirm('Load this earlier version into the draft? It will not go live until you publish.')) return;
-    setBusy('restore');
-    setStatus(null);
-    const result = await restoreHeroRevision(id);
-    setBusy(null);
-    if (!result.ok) {
-      setStatus({ tone: 'error', text: result.error });
-      return;
-    }
-    setStatus({ tone: 'success', text: result.message });
-    router.refresh();
-  }
-
   const pillClass = dirty ? 'is-dirty' : draftExists ? 'is-draft' : 'is-live';
   const pillText = dirty ? 'Unsaved changes' : draftExists ? 'Draft saved, not published' : 'Published';
   const previewBackground = previewImage ? heroBackgroundStyle(previewImage, form.settings) : undefined;
 
   return (
-    <div className="hcms">
-      <nav className="hcms-nav" aria-label="Homepage sections">
-        <h2>Homepage sections</h2>
-        <ol>
-          {SECTION_NAMES.map((name, index) => (
-            <li key={name}>
-              {index === 0 ? (
-                <button type="button" className="is-active" aria-current="true">{name}</button>
-              ) : (
-                <span className="is-muted">{name}<small>Coming in the next phase</small></span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+    <>
 
       <section className="hcms-editor" aria-labelledby="hero-editor-title">
         <div className="hcms-head">
@@ -328,27 +286,6 @@ export function HeroEditor({
           <p className={`hcms-status is-${status.tone}`} role="status" aria-live="polite">{status.text}</p>
         ) : null}
 
-        <div className="hcms-revisions">
-          <h3>Earlier published versions</h3>
-          {revisions.length === 0 ? (
-            <p className="hcms-hint">No earlier versions yet. A version is saved each time you publish.</p>
-          ) : (
-            <ul>
-              {revisions.map((r) => (
-                <li key={r.id}>
-                  <span>{formatDate(r.published_at)} · {r.title || 'Untitled'}</span>
-                  {r.restorable ? (
-                    <button type="button" className="cm-btn cm-btn-ghost cm-btn-sm" onClick={() => handleRestore(r.id)} disabled={busy !== null}>
-                      Load into draft
-                    </button>
-                  ) : (
-                    <small className="hcms-hint">Cannot be restored</small>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </section>
 
       <aside className="hcms-preview" aria-label="Live preview">
@@ -380,6 +317,6 @@ export function HeroEditor({
         </div>
         <p className="hcms-hint">This preview uses the draft. Links are disabled here.</p>
       </aside>
-    </div>
+    </>
   );
 }
